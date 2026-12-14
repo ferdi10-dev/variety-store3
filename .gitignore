@@ -1,0 +1,14 @@
+# Database berisi data pesanan & hash password: jangan di-commit
+database/*.db
+database/*.db-journal
+database/*.db-wal
+database/*.db-shm
+database/*.backup.*
+
+# Konfigurasi rahasia server
+config.php
+
+# Lain-lain
+*.log
+.DS_Store
+Thumbs.db

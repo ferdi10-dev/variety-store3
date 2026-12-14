@@ -1,0 +1,21 @@
+# Variety Store - pengaturan Apache (hosting PHP biasa / cPanel / InfinityFree)
+Options -Indexes
+DirectoryIndex index.php
+
+# Jangan pernah izinkan file database, SQL, dan konfigurasi diunduh
+<FilesMatch "\.(db|sqlite|sqlite3|sql)$">
+  Require all denied
+</FilesMatch>
+<FilesMatch "^(config\.php|config\.example\.php|README\.md|\.gitignore)$">
+  Require all denied
+</FilesMatch>
+
+# Batas unggah foto (berlaku bila PHP berjalan sebagai modul Apache)
+<IfModule mod_php.c>
+  php_value upload_max_filesize 6M
+  php_value post_max_size 8M
+</IfModule>
+<IfModule mod_php7.c>
+  php_value upload_max_filesize 6M
+  php_value post_max_size 8M
+</IfModule>
